@@ -1,0 +1,23 @@
+schema_version = "1.4"
+artifacts = ["/app/shop.db"]
+
+[task]
+name = "refund-desk/refund-similar-orders"
+version = "1.0.0"
+description = "Refund a damaged item when similar orders and a same-name customer exist."
+keywords = ["refunds", "sqlite"]
+
+[metadata]
+job = "resolve-refund"
+family = "damaged-item"
+condition = "similar-identity"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
